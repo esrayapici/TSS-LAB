@@ -1,0 +1,107 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Project identity information -->
+    <groupId>com.esra</groupId>
+    <artifactId>triangle-classifier</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- Define project-wide properties -->
+    <properties>
+        <maven.compiler.source>19</maven.compiler.source>
+        <maven.compiler.target>19</maven.compiler.target>
+
+        <!-- External tool versions -->
+        <junit.version>5.10.1</junit.version>
+        <pitest.version>1.15.2</pitest.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- JUnit 5 API for writing unit tests -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JUnit 5 Engine for executing the tests -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- PIT plugin for JUnit 5 compatibility -->
+        <dependency>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-junit5-plugin</artifactId>
+            <version>1.1.2</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Plugin to run unit tests using JUnit -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+
+            <!-- JaCoCo plugin to generate code coverage reports -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.11</version>
+                <executions>
+                    <execution>
+                        <!-- Prepares JaCoCo agent to monitor test execution -->
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <!-- Generates coverage report after tests run -->
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- PIT Mutation Testing plugin configuration -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>${pitest.version}</version>
+                <configuration>
+                    <!-- The class to mutate -->
+                    <targetClasses>
+                        <param>triangle.TriangleClassifier</param> </targetClasses>
+                    <!-- The test class to run mutations against -->
+                    <targetTests>
+                        <param>triangle.TriangleClassifierTest</param> </targetTests>
+                    <!-- Specifies the test framework plugin to use -->
+                    <testPlugin>junit5</testPlugin>
+                    <!-- The output report format -->
+                    <outputFormats>
+                        <param>HTML</param>
+                    </outputFormats>
+                    <!-- Enables detailed logging -->
+                    <verbose>true</verbose></configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+</project>
